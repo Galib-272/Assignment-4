@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="section-head">
+        <div class="section-title">Job Application Dashboard</div>
+      </div>
+      <div class="dash-grid">
+        <div class="stat-card total">
+          <div class="stat-info">
+            <div class="stat-label-text">Total Applications</div>
+            <div class="stat-value" id="count-total">0</div>
+          </div>
+        </div>
+        <div class="stat-card interview">
+          <div class="stat-info">
+            <div class="stat-label-text">Interview</div>
+            <div class="stat-value" id="count-interview">0</div>
+          </div>
+        </div>
+        <div class="stat-card rejected">
+          <div class="stat-info">
+            <div class="stat-label-text">Rejected</div>
+            <div class="stat-value" id="count-rejected">0</div>
+          </div>
+        </div>
+      </div>
+      <!-- JOBS SECTION -->
+      <div class="jobs-section-head">
+        <div class="jobs-title">Available Jobs</div>
+        <div class="jobs-count-pill" id="section-count-pill">0 Jobs</div>
+      </div>
+      <!-- TABS -->
+      <div class="tabs-row">
+        <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">
+          All
+        </button>
+        <button
+          class="tab-btn"
+          id="tab-interview"
+          onclick="switchTab('interview')"
+        >
+          Interview
+        </button>
+        <button
+          class="tab-btn"
+          id="tab-rejected"
+          onclick="switchTab('rejected')"
+        >
+          Rejected
+        </button>
+      </div>
+      <!-- CARDS -->
+      <div class="cards-grid">
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="empty-state" style="display: none">
+          <img
+            src="./assets/jobs.png"
+            alt="No jobs"
+            style="width: 70px; margin-bottom: 0.5rem"
+          />
+          <div class="empty-title">No jobs available</div>
+          <div class="empty-sub">Check back soon for new job opportunities</div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">Mobile First Corp</div>
+              <p class="card-desc">React Native Developer</p>
+              <p class="card-desc">
+                Remote &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $130,000 -
+                $175,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Build cross-platform mobile applications using React Native. Work on
+            products used by millions of users worldwide.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">WebFlow Agency</div>
+              <p class="card-desc">Web Designer & Developer</p>
+              <p class="card-desc">
+                Los Angeles, CA &nbsp; • &nbsp; Part-time &nbsp; • &nbsp;
+                $80,000 - $120,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Create stunning web experiences for high-profile clients. Must have
+            portfolio and experience with modern web design trends.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">DataViz Solutions</div>
+              <p class="card-desc">Data Visualization Specialist</p>
+              <p class="card-desc">
+                Boston, MA &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $125,000 -
+                $165,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Transform complex data into compelling visualizations. Required
+            skills: D3.js, React, and strong analytical thinking.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">CloudFirst Inc</div>
+              <p class="card-desc">Backend Developer</p>
+              <p class="card-desc">
+                Seattle, WA &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $140,000 -
+                $190,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Design and maintain scalable backend systems using Python and AWS.
+            Work with modern DevOps practices and cloud infrastructure.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">Innovation Labs</div>
+              <p class="card-desc">UI/UX Engineer</p>
+              <p class="card-desc">
+                Austin, TX &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $110,000 -
+                $150,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Create beautiful and functional user interfaces for our suite of
+            products. Strong design skills and frontend development expertise
+            required.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">MegaCorp Solutions</div>
+              <p class="card-desc">JavaScript Developer</p>
+              <p class="card-desc">
+                New York, NY &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $130,000
+                - $170,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Build enterprise applications with JavaScript and modern frameworks.
+            We offer competitive compensation, health insurance, and
+            professional development opportunities.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">StartupXYZ</div>
+              <p class="card-desc">Full Stack Engineer</p>
+              <p class="card-desc">
+                Remote &nbsp; • &nbsp; Full-time &nbsp; • &nbsp; $120,000 -
+                $160,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            Join our fast-growing startup and work on our core platform.
+            Experience with Node.js and React required. Great benefits and
+            equity package included.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+        <div class="job-card">
+          <button class="btn btn-delete card-delete-top" title="Delete">
+            <img src="./assets/Vector.png" class="delete-img" alt="" />
+          </button>
+          <div class="card-header">
+            <div class="card-title-block">
+              <div class="card-position">TechCorp Industries</div>
+              <p class="card-desc">Senior Frontend Developer</p>
+              <p class="card-desc">
+                San Francisco, CA &nbsp; • &nbsp; Full-time &nbsp; • &nbsp;
+                $130,000 - $175,000
+              </p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span class="meta-chip">Not Applied</span>
+          </div>
+          <p class="card-desc">
+            We are looking for an experienced Frontend Developer to build
+            scalable web applications using React and TypeScript. You will work
+            with a talented team on cutting-edge projects.
+          </p>
+          <div class="card-actions">
+            <button class="btn btn-interview">Interview</button>
+            <button class="btn btn-reject">Rejected</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="./JS/counts.js"></script>
+    <script src="./JS/tabs.js"></script>
+    <script src="./JS/cards.js"></script>
+    <script src="./JS/main.js"></script>
+  </body>
+</html>

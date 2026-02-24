@@ -2,14 +2,11 @@
 document.addEventListener("click", function (e) {
   const card = e.target.closest(".job-card");
   if (!card) return;
-
   const intBtn = e.target.closest(".btn-interview");
   const rejBtn = e.target.closest(".btn-reject");
   const delBtn = e.target.closest(".btn-delete");
-
   // Grabs the badge element
   const chip = card.querySelector(".meta-chip");
-
   // Toggles interview status on the card
   if (intBtn) {
     const wasActive = intBtn.classList.contains("active");
@@ -27,7 +24,6 @@ document.addEventListener("click", function (e) {
       chip.classList.remove("chip-interview", "chip-rejected");
     }
   }
-
   // Toggles rejected status on the card
   if (rejBtn) {
     const wasActive = rejBtn.classList.contains("active");
@@ -45,12 +41,10 @@ document.addEventListener("click", function (e) {
       chip.classList.remove("chip-interview", "chip-rejected");
     }
   }
-
   // Removes the card from the page
   if (delBtn) {
     card.remove();
   }
-
   updateCounts();
   applyTabFilter();
 });

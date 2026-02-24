@@ -14,7 +14,7 @@ function applyTabFilter() {
   document.getElementById("empty-state").style.display =
     visibleCount === 0 ? "flex" : "none";
 }
-// Switches the active tab, filters cards, and updates counts
+// Switching the active tab, filtering cards, and updating counts
 function switchTab(tab) {
   currentTab = tab;
   applyTabFilter();

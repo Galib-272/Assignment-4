@@ -1,3 +1,3 @@
-// Initial run on page load
+// Initial run on the page load
 updateCounts();
 applyTabFilter();

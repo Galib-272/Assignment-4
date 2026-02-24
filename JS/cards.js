@@ -41,7 +41,7 @@ document.addEventListener("click", function (e) {
       chip.classList.remove("chip-interview", "chip-rejected");
     }
   }
-  // Removes the card from the page
+  // Removing the card from the page
   if (delBtn) {
     card.remove();
   }
